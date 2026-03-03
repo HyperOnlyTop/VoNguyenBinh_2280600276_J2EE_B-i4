@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit product</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="container body-content">
+
+    <h3>Edit Product</h3>
+
+    <form th:action="@{/products/edit/{id}(id=${product.id})}"
+          th:object="${product}"
+          method="post"
+          class="form"
+          enctype="multipart/form-data">
+
+        <!-- Name -->
+        <div class="form-group mb-3">
+            <label for="name">Name</label>
+            <input class="form-control"
+                   type="text"
+                   th:field="*{name}"
+                   id="name"
+                   placeholder="Product name">
+            <div class="alert alert-warning"
+                 th:if="${#fields.hasErrors('name')}"
+                 th:errors="*{name}">
+            </div>
+        </div>
+
+        <!-- Price -->
+        <div class="form-group mb-3">
+            <label for="price">Price</label>
+            <input class="form-control"
+                   type="number"
+                   th:field="*{price}"
+                   id="price">
+            <div class="alert alert-warning"
+                 th:if="${#fields.hasErrors('price')}"
+                 th:errors="*{price}">
+            </div>
+        </div>
+
+        <!-- Current Image -->
+        <div class="form-group mb-3">
+            <label>Current Image</label><br>
+            <img th:if="${product.image != null}"
+                 th:src="@{/images/} + ${product.image}"
+                 width="150"
+                 height="120"
+                 alt="Product Image">
+        </div>
+
+        <!-- New Image -->
+        <div class="form-group mb-3">
+            <label for="image">Change Image</label>
+            <input class="form-control"
+                   type="file"
+                   id="image"
+                   name="imageProduct"
+                   accept="image/png,image/jpeg">
+        </div>
+
+        <!-- Category -->
+        <div class="form-group mb-4">
+            <label for="category">Category</label>
+            <select class="form-control"
+                    id="category"
+                    th:field="*{category.id}">
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">
+                </option>
+            </select>
+            <div class="alert alert-warning"
+                 th:if="${#fields.hasErrors('category')}"
+                 th:errors="*{category}">
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-success">
+            Update Product
+        </button>
+        <a th:href="@{/products}" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+</div>
+</body>
+</html>
